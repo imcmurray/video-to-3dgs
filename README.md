@@ -4,7 +4,9 @@
 
 Shot a handheld clip walking through a place (or grabbed one off YouTube)? This pipeline reconstructs that environment in 3D from the RGB pixels alone — no LiDAR, no depth sensor, no paid software. It runs end-to-end on a modest GPU (built and tested on a **6 GB RTX 3050**).
 
-![Photorealistic Gaussian splat reconstructed from a walking video](docs/splat-hero.jpg)
+![Fly-through of a 3D Gaussian Splat reconstructed from a walking video](docs/splat-flythrough.gif)
+
+*A photorealistic 3D Gaussian Splat, reconstructed from an ordinary walking video and rendered as a fly-through. [Try the live result in your browser ↓](#what-you-can-do-with-the-splat)*
 
 It produces three increasingly impressive outputs:
 
@@ -112,7 +114,21 @@ This is the output that crosses into "is this real?" territory. We use **[Brush]
 ```
 
 VRAM-safe defaults for 6 GB: `--max-resolution 1024 --max-splats 1200000 --sh-degree 2`.
-Have more VRAM? Bump to `--max-resolution 1600 --max-splats 2000000 --sh-degree 3 --total-train-iters 30000` for a sharper result. Drop the `.ply` into [SuperSplat](https://superspl.at/) to fly around it.
+Have more VRAM? Bump to `--max-resolution 1600 --max-splats 2000000 --sh-degree 3 --total-train-iters 30000` for a sharper result.
+
+## What you can do with the splat
+
+The trained splat is a **standard 3DGS `.ply`** — a portable, widely-supported format. A ready-made sample (the scene above, 1.8M gaussians) is attached to the [latest release](../../releases/latest) so you can try these without running the pipeline:
+
+- **Fly through it in your browser** — drop the `.ply` into **[SuperSplat](https://superspl.at/)** (no install). Orbit, pan, and zoom around the scene live.
+- **Clean & edit it** — the [SuperSplat editor](https://superspl.at/editor) lets you crop the bounding box, delete floaters/junk gaussians, recenter, and re-export — great for tidying up the edges.
+- **Embed it on a website** — [PlayCanvas](https://playcanvas.com/) / SuperSplat publish, [gsplat.js](https://github.com/dylanebert/gsplat.js), [Spark](https://sparkjs.dev/), or `<model-viewer>`-style splat viewers. The `.ply` can be compressed (`.compressed.ply` / `.splat` / `.ksplat`) for fast web delivery.
+- **Use it in a game engine** — [UnityGaussianSplatting](https://github.com/aras-p/UnityGaussianSplatting) (Unity) or the Luma/XV3DGS plugins (Unreal) import 3DGS `.ply` directly.
+- **Bring it into Blender** — community add-ons (e.g. KIRI Engine's *3DGS Render*) render splats inside Blender, so you can composite the splat with modeled geometry, lights, and a camera path.
+- **Re-view it in Brush** — the `brush` GUI binary (`apps/brush-app`) opens the `.ply` for interactive inspection, on desktop or in a browser.
+- **Share it** — it's just a file. Hand someone the `.ply` (or a SuperSplat link) and they can explore the place you walked through.
+
+> Tip: splatting captures **view-dependent** appearance (reflections, sheen), so it looks best when you *move* — orbit around shiny/wet surfaces and watch them change.
 
 ## Tuning for your hardware
 
