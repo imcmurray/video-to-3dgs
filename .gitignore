@@ -1,0 +1,38 @@
+# ============================================================================
+# Generated pipeline data — NEVER commit (this can be 20+ GB).
+# Everything here is reproducible from the scripts + your input video.
+# ============================================================================
+/input.mp4
+/images/
+/images_hi/
+/colmap/
+/colmap_hi/
+/openmvs/
+/openmvs_hi/
+/splat/
+/render/
+/scene.blend
+/scene_aliked.blend
+
+# catch-alls for the big binary artifacts wherever they land
+*.blend
+*.blend1
+*.ply
+*.mvs
+*.dmap
+*.bin
+*.db
+*.log
+
+# ----------------------------------------------------------------------------
+# Third-party tools cloned/built locally by setup.sh (e.g. Brush). Not ours
+# to redistribute — users fetch + build them via setup.sh.
+# ----------------------------------------------------------------------------
+/tools/
+
+# ----------------------------------------------------------------------------
+# Python / OS cruft
+# ----------------------------------------------------------------------------
+__pycache__/
+*.pyc
+.DS_Store
