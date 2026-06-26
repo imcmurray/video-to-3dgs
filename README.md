@@ -172,6 +172,19 @@ using planar/perspective geometry (not generation) and **merges the result into 
 It's a research-grade proof of concept — coherent but rough. See
 [`scripts/ai/README.md`](scripts/ai/README.md) for the pipeline, models, and honest limitations.
 
+### The honest ceiling — what local *can't* do
+
+This whole project runs locally on a 6 GB GPU with zero cloud. That's the point — and it
+has a hard ceiling. **Reconstruction** (the splat, the mesh, plane-based completion) can
+only show what the camera *actually saw*, plus coherent geometric extension. Making a
+scene **photoreal where the camera never looked** is a fundamentally *generative* problem,
+and the models that do it well (CAT3D / Difix3D+ / ViewCrafter class) need 16–24 GB VRAM and
+the PyTorch-CUDA stack — they will not run on a small / bleeding-edge box.
+
+So:
+- **What you get locally:** a photoreal splat of the captured scene + *coherent* (not invented) completion. Genuinely strong for a short handheld clip.
+- **To go further:** a one-time **rented GPU** ([`cloud/`](cloud/)) runs a full-quality CUDA splat *and* the generative completion that invents plausible unseen detail. Even then, generation fills the gaps *believably*, not *truthfully* — no tool recovers detail no camera captured.
+
 ## Credits
 
 This pipeline stands entirely on open-source giants:
