@@ -13,6 +13,11 @@
 /render/
 /scene.blend
 /scene_aliked.blend
+/scene_walk.blend
+# generated AI data: downloaded models, depth/seg maps, scene model (gitignore needs comments on their own line)
+/ai/
+# downloaded ML models (depth, segmentation)
+*.onnx
 
 # catch-alls for the big binary artifacts wherever they land
 *.blend

@@ -158,6 +158,20 @@ Photogrammetry from a single handheld walk has inherent limits:
 - **Unseen surfaces can't be reconstructed** — sky, occluded areas, and regions the camera barely saw stay as holes (the mesh) or are weaker (the splat). More frames / re-walks fix coverage, not processing.
 - **Moving objects** (other pedestrians, cars) smear; mask them out for cleaner results.
 
+## Experimental: AI scene understanding & completion
+
+The splat (and mesh) look great from where the camera walked, but **break down when you
+look at angles the video never filmed** — there's no data there. `scripts/ai/` is an
+experimental, **fully-local** stack that tackles this without cloud GPUs: it runs depth
+(Depth-Anything) + semantic segmentation (SegFormer ADE20K) on your GPU via `onnxruntime`,
+fuses every frame into a structured **scene model** (`scene.json` + a generated floor
+plan — surfaces, corners, objects, water gaps), then **extends** the observed walls/ground
+using planar/perspective geometry (not generation) and **merges the result into the splat**
+(`splat_completed.ply`).
+
+It's a research-grade proof of concept — coherent but rough. See
+[`scripts/ai/README.md`](scripts/ai/README.md) for the pipeline, models, and honest limitations.
+
 ## Credits
 
 This pipeline stands entirely on open-source giants:
